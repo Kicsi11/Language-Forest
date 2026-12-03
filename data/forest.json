@@ -1,0 +1,121 @@
+[
+  {
+    "grove": "The Indo-European Grove",
+    "trees": [
+      {
+        "name": "Romance",
+        "era": "Italic Branch",
+        "size": "large",
+        "desc": "Languages that evolved from spoken Vulgar Latin across the former Roman Empire.",
+        "fallingLeaves": [
+          {
+            "name": "Latin",
+            "desc": "The classical and vernacular ancestor of all modern Romance languages, preserved in literature and liturgy."
+          }
+        ],
+        "children": [
+          {
+            "name": "Ibero-Romance",
+            "children": [
+              { "name": "Spanish", "desc": "Spoken by nearly 500 million native speakers across Spain and the Americas." },
+              { "name": "Portuguese", "desc": "Distinguished by rich nasal vowels and spoken across Portugal, Brazil, and Lusophone Africa." }
+            ]
+          },
+          {
+            "name": "Gallo-Romance",
+            "children": [
+              { "name": "French", "desc": "Shaped by Gallo-Roman roots and Frankish phonetic shifts." }
+            ]
+          },
+          {
+            "name": "Italo-Dalmatian",
+            "children": [
+              { "name": "Italian", "desc": "Retains much of Latin's vowel system and contrastive double consonants." },
+              { "name": "Romanian", "desc": "An eastern Romance island preserving grammatical noun cases lost in western sisters." }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Germanic",
+        "era": "Northern Europe",
+        "size": "large",
+        "desc": "Characterized by Grimm's Law consonant shifts and strong/weak verb conjugations.",
+        "fallingLeaves": [
+          {
+            "name": "Old Norse",
+            "desc": "The medieval North Germanic language of the Viking Age, ancestor of modern Scandinavian tongues."
+          },
+          {
+            "name": "Gothic",
+            "desc": "An extinct East Germanic language preserved primarily in Bishop Ulfilas's 4th-century Bible translation."
+          }
+        ],
+        "children": [
+          {
+            "name": "West Germanic",
+            "children": [
+              { "name": "English", "desc": "Blends West Germanic grammar with extensive Old Norse and Norman French vocabulary." },
+              { "name": "German", "desc": "Retains four grammatical cases and three genders across Central Europe." },
+              { "name": "Dutch", "desc": "Forms a bridge between English and German in phonology and vocabulary." }
+            ]
+          },
+          {
+            "name": "North Germanic",
+            "children": [
+              { "name": "Swedish", "desc": "Features melodic pitch accent and high mutual intelligibility with Norwegian." },
+              { "name": "Icelandic", "desc": "Maintains complex Old Norse inflections and coins native words instead of borrowing." }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Indo-Iranian",
+        "era": "Eurasian Steppe",
+        "size": "large",
+        "desc": "The largest branch of Indo-European by total speakers, spanning Iran and South Asia.",
+        "fallingLeaves": [
+          {
+            "name": "Sanskrit",
+            "desc": "The classical liturgical and scholarly language of ancient India, foundational to modern linguistics."
+          }
+        ],
+        "children": [
+          {
+            "name": "Indo-Aryan",
+            "children": [
+              { "name": "Hindi", "desc": "Written in Devanagari and spoken widely across northern and central India." },
+              { "name": "Bengali", "desc": "Renowned for its literary heritage in Bengal and Bangladesh." }
+            ]
+          },
+          {
+            "name": "Iranian",
+            "children": [
+              { "name": "Persian", "desc": "Spoken in Iran, Afghanistan (Dari), and Tajikistan (Tajik)." }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grove": "Solitary Roots & Isolates",
+    "trees": [
+      {
+        "name": "Basque",
+        "era": "Language Isolate",
+        "size": "bonsai",
+        "desc": "Europe's sole surviving pre-Indo-European language, unrelated to any other known language family.",
+        "fallingLeaves": [
+          {
+            "name": "Aquitanian",
+            "desc": "An ancient ancestral variety attested only in Roman-era inscriptions and personal names."
+          }
+        ],
+        "children": [
+          { "name": "Euskara", "desc": "Notable for ergative-absolutive alignment and complex auxiliary verb agreement." }
+        ]
+      }
+    ]
+  }
+]
