@@ -275,10 +275,13 @@ html, body {
 /* Living Leaf Clusters */
 .leaf-cluster {
   cursor: pointer;
+}
+
+.leaf-inner {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.leaf-cluster:hover {
+.leaf-cluster:hover .leaf-inner {
   transform: scale(1.16);
 }
 
@@ -318,6 +321,9 @@ html, body {
 
 .falling-leaf-group {
   cursor: pointer;
+}
+
+.falling-leaf-inner {
   animation: gentleDrift 4.8s ease-in-out infinite;
 }
 
