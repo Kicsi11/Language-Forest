@@ -134,11 +134,10 @@ fetch("data/forest.json")
         (treeData.fallingLeaves || []).forEach((ext, i) => {
           const offsetX = rootBaseX + (i % 2 === 0 ? -68 - i * 28 : 68 + i * 28);
           const offsetY = -125 - (i * 45);
-          const fallG = treeG.append("g").attr("class", "falling-leaf-group").attr("transform", "translate(" + offsetX + ", " + offsetY + ")")
+                  const fallG = treeG.append("g").attr("class", "falling-leaf-group").attr("transform", "translate(" + offsetX + ", " + offsetY + ")")
             .on("click", () => openSpecimenCard({ eyebrow: "Extinct / Ancestral", title: ext.name, lineage: grove.grove + " › " + treeData.name, desc: ext.desc, isExtinct: true }));
           drawFallingLeaf(fallG, ext.name, i * 1.1);
         });
-
         const plaque = treeG.append("g").attr("class", "tree-plaque").attr("transform", "translate(" + rootBaseX + ", 16)").style("cursor", "pointer")
           .on("click", () => openSpecimenCard({ eyebrow: "Branch Tree", title: treeData.name, lineage: grove.grove, desc: treeData.desc }));
         plaque.append("rect").attr("x", -76).attr("y", 0).attr("width", 152).attr("height", 44).attr("rx", 2);
@@ -160,3 +159,5 @@ fetch("data/forest.json")
   .catch(err => console.error("Error loading forest.json:", err));
 
 document.getElementById("zoomInBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.3));
+document.getElementById("zoomOutBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 0.75));
+document.getElementById("resetViewBtn").addEventListener("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
