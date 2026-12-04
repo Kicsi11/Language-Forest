@@ -157,11 +157,13 @@ function startForest() {
 cursorX += 140;
 });
 })
-.catch(err => console.error("Error loading forest.json:", err));
-document.getElementById("zoomInBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.3));
-document.getElementById("zoomOutBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 0.75));
-document.getElementById("resetViewBtn").addEventListener("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
+  .catch(err => console.error("Error loading forest.json:", err));
+
+  document.getElementById("zoomInBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.3));
+  document.getElementById("zoomOutBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 0.75));
+  document.getElementById("resetViewBtn").addEventListener("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
 }
+
 if (typeof d3 !== "undefined") {
   startForest();
 } else {
