@@ -163,10 +163,10 @@ document.getElementById("zoomOutBtn").addEventListener("click", () => svg.transi
 document.getElementById("resetViewBtn").addEventListener("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
 }
 if (typeof d3 !== "undefined") {
-startForest();
+  startForest();
 } else {
-const s = document.createElement("script");
-s.src = "jsdelivr.net";
-s.onload = startForest;
-document.head.appendChild(s);
+  const s = document.createElement("script");
+  s.src = "https://jsdelivr.net";
+  s.onload = startForest;
+  document.head.appendChild(s);
 }
