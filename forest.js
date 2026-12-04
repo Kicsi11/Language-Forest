@@ -22,24 +22,25 @@ function createTaperedLimb(x1, y1, x2, y2, w1, w2, curveOffset = 0) {
 }
 
 function drawLeafCluster(group, seed, label) {
+  const inner = group.append("g").attr("class", "leaf-inner");
   [
     { angle: -34, scale: 0.85, color: LEAF_GREENS[seed % 4] },
     { angle: 32, scale: 0.85, color: LEAF_GREENS[(seed + 1) % 4] },
     { angle: 0, scale: 1.05, color: LEAF_GREENS[(seed + 2) % 4] }
   ].forEach(b => {
-    const leafG = group.append("g").attr("transform", "rotate(" + b.angle + ") scale(" + b.scale + ")");
+    const leafG = inner.append("g").attr("transform", "rotate(" + b.angle + ") scale(" + b.scale + ")");
     leafG.append("path").attr("class", "leaf-blade").attr("fill", b.color).attr("d", "M 0,0 C -9,-10 -8,-24 0,-32 C 8,-24 9,-10 0,0 Z");
     leafG.append("path").attr("class", "leaf-vein").attr("d", "M 0,-3 L 0,-26");
   });
-  group.append("text").attr("class", "leaf-title").attr("y", -36).text(label);
+  inner.append("text").attr("class", "leaf-title").attr("y", -36).text(label);
 }
 
 function drawFallingLeaf(group, label, delaySec) {
-  group.style("animation-delay", delaySec + "s");
-  const blade = group.append("g").attr("transform", "rotate(38)");
+  const inner = group.append("g").attr("class", "falling-leaf-inner").style("animation-delay", delaySec + "s");
+  const blade = inner.append("g").attr("transform", "rotate(38)");
   blade.append("path").attr("class", "leaf-blade").attr("fill", "#C67D2E").attr("d", "M 0,0 C -8,-8 -7,-20 0,-27 C 7,-20 8,-8 0,0 Z");
   blade.append("path").attr("class", "leaf-vein").attr("d", "M 0,-2 L 0,-21");
-  group.append("text").attr("class", "extinct-label").attr("y", 18).text(label);
+  inner.append("text").attr("class", "extinct-label").attr("y", 18).text(label);
 }
 
 const leafCard = document.getElementById("leafCard");
@@ -159,5 +160,3 @@ fetch("data/forest.json")
   .catch(err => console.error("Error loading forest.json:", err));
 
 document.getElementById("zoomInBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.3));
-document.getElementById("zoomOutBtn").addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 0.75));
-document.getElementById("resetViewBtn").addEventListener("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
